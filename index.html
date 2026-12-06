@@ -393,26 +393,26 @@ const midi=s=>{let i=1,a=NT[s[0]];if(s[1]==='#'){a++;i++}return 12*(+s.slice(i)+
 const hz=m=>440*Math.pow(2,(m-69)/12);
 function chordOf(n){let r=NT[n[0]],i=1;if(n[1]==='#'){r++;i++}else if(n[1]==='b'){r--;i++}const mi=n[i]==='m';return{r:(r+12)%12,t:[0,mi?3:4,7]}}
 const TUNES=[
- {bpm:132,bar:8,lead:'lead',acc:'pulse',bass:'oct',ch:'E Am E Am Dm C E Am',
+ {bpm:128,bar:8,lead:'lead',acc:'pulse',bass:'oct',dr:1,ch:'E Am E Am Dm C E Am',
   mel:'E5 2 B4 1 C5 1 D5 2 C5 1 B4 1 A4 2 A4 1 C5 1 E5 2 D5 1 C5 1 B4 3 C5 1 D5 2 E5 2 C5 2 A4 2 A4 2 R 2 R 1 D5 2 F5 1 A5 2 G5 1 F5 1 E5 3 C5 1 E5 2 D5 1 C5 1 B4 2 B4 1 C5 1 D5 2 E5 2 C5 2 A4 2 A4 2 R 2'},
- {bpm:100,bar:8,lead:'bell',acc:'arp',bass:'root',ch:'Am E Am E Am E Am E',
+ {bpm:116,bar:8,lead:'lead',acc:'arp',bass:'oct',dr:1,ch:'Am E Am E Am E Am E',
   mel:'E5 4 C5 4 D5 4 B4 4 C5 4 A4 4 G#4 4 B4 4 E5 4 C5 4 D5 4 B4 4 C5 2 E5 2 A5 4 G#5 8'},
- {bpm:118,bar:6,lead:'bell',acc:'waltz',bass:'root',ch:'G G C G C G D D G G C G C G D G',
+ {bpm:132,bar:6,lead:'pluck',acc:'waltz',bass:'root',dr:1,ch:'G G C G C G D D G G C G C G D G',
   mel:'D5 2 G4 1 A4 1 B4 1 C5 1 D5 2 G4 2 G4 2 E5 2 C5 1 D5 1 E5 1 F#5 1 G5 2 G4 2 G4 2 C5 2 D5 1 C5 1 B4 1 A4 1 B4 2 C5 1 B4 1 A4 1 G4 1 F#4 2 G4 1 A4 1 B4 1 G4 1 A4 6 D5 2 G4 1 A4 1 B4 1 C5 1 D5 2 G4 2 G4 2 E5 2 C5 1 D5 1 E5 1 F#5 1 G5 2 G4 2 G4 2 C5 2 D5 1 C5 1 B4 1 A4 1 B4 2 C5 1 B4 1 A4 1 G4 1 A4 2 B4 1 A4 1 G4 1 F#4 1 G4 6'},
- {bpm:112,bar:8,lead:'lead',acc:'arp',bass:'root',ch:'C G C G C G G C G C G C C G G C',
+ {bpm:120,bar:8,lead:'lead',acc:'arp',bass:'oct',dr:1,ch:'C G C G C G G C G C G C C G G C',
   mel:'E5 2 E5 2 F5 2 G5 2 G5 2 F5 2 E5 2 D5 2 C5 2 C5 2 D5 2 E5 2 E5 3 D5 1 D5 4 E5 2 E5 2 F5 2 G5 2 G5 2 F5 2 E5 2 D5 2 C5 2 C5 2 D5 2 E5 2 D5 3 C5 1 C5 4 D5 2 D5 2 E5 2 C5 2 D5 2 E5 1 F5 1 E5 2 C5 2 D5 2 E5 1 F5 1 E5 2 D5 2 C5 2 D5 2 G4 4 E5 2 E5 2 F5 2 G5 2 G5 2 F5 2 E5 2 D5 2 C5 2 C5 2 D5 2 E5 2 D5 3 C5 1 C5 4'},
- {gen:1,bpm:92,bar:8,lead:'bell',acc:'arp',bass:'root',key:0,minor:false,ch:'C G Am F'},
- {gen:1,bpm:116,bar:8,lead:'pluck',acc:'pulse',bass:'oct',key:9,minor:true,ch:'Am F C G'},
- {gen:1,bpm:80,bar:8,lead:'bell',acc:'pad',bass:'root',key:2,minor:false,ch:'D Bm G A'},
- {gen:1,bpm:134,bar:8,lead:'lead',acc:'arp',bass:'oct',key:4,minor:true,ch:'Em C G D'},
- {gen:1,bpm:122,bar:8,lead:'pluck',acc:'pulse',bass:'walk',key:5,minor:false,ch:'F Dm Bb C'},
- {gen:1,bpm:96,bar:6,lead:'bell',acc:'waltz',bass:'root',key:7,minor:false,ch:'G Em C D'},
- {gen:1,bpm:104,bar:8,lead:'lead',acc:'pad',bass:'walk',key:1,minor:true,ch:'C#m A E B'}
+ {gen:1,bpm:114,bar:8,lead:'pluck',acc:'arp',bass:'oct',dr:1,key:0,minor:false,ch:'C G Am F'},
+ {gen:1,bpm:122,bar:8,lead:'lead',acc:'pulse',bass:'oct',dr:1,key:9,minor:true,ch:'Am F C G'},
+ {gen:1,bpm:110,bar:8,lead:'lead',acc:'arp',bass:'walk',dr:1,key:2,minor:false,ch:'D Bm G A'},
+ {gen:1,bpm:126,bar:8,lead:'lead',acc:'arp',bass:'oct',dr:1,key:4,minor:true,ch:'Em C G D'},
+ {gen:1,bpm:120,bar:8,lead:'pluck',acc:'pulse',bass:'walk',dr:1,key:5,minor:false,ch:'F Dm Bb C'},
+ {gen:1,bpm:124,bar:6,lead:'pluck',acc:'waltz',bass:'root',dr:1,key:7,minor:false,ch:'G Em C D'},
+ {gen:1,bpm:116,bar:8,lead:'lead',acc:'pulse',bass:'walk',dr:1,key:1,minor:true,ch:'C#m A E B'}
 ];
 for(const t of TUNES){t.chords=t.ch.split(' ').map(chordOf);if(!t.gen){const a=t.mel.split(' '),m={};let s=0;for(let i=0;i<a.length;i+=2){const d=+a[i+1];if(a[i]!=='R')m[s]=[midi(a[i]),d];s+=d}t.map=m;t.total=s}}
 let mus=null;
-function musInit(){if(mus||!AC)return;const bus=AC.createGain();bus.gain.value=.85;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;lp.Q.value=.3;
-  const dl=AC.createDelay(1);dl.delayTime.value=.31;const fb=AC.createGain();fb.gain.value=.3;const dlp=AC.createBiquadFilter();dlp.type='lowpass';dlp.frequency.value=1500;const wet=AC.createGain();wet.gain.value=.25;
+function musInit(){if(mus||!AC)return;const bus=AC.createGain();bus.gain.value=.85;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3800;lp.Q.value=.3;
+  const dl=AC.createDelay(1);dl.delayTime.value=.31;const fb=AC.createGain();fb.gain.value=.24;const dlp=AC.createBiquadFilter();dlp.type='lowpass';dlp.frequency.value=1500;const wet=AC.createGain();wet.gain.value=.16;
   bus.connect(lp);lp.connect(master);lp.connect(dl);dl.connect(dlp);dlp.connect(fb);fb.connect(dl);dlp.connect(wet);wet.connect(master);mus={bus}}
 function voice(dest,kind,f,t,d,v){
   const add=(type,ff,vv,att,dec)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=ff;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vv,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(att+.02,dec));o.connect(g);g.connect(dest);o.start(t);o.stop(t+dec+.05)};
@@ -422,6 +422,13 @@ function voice(dest,kind,f,t,d,v){
   else if(kind==='pad'){add('sine',f,v,Math.min(.4,d*.3),d*1.05);add('sine',f*1.005,v*.6,Math.min(.4,d*.3),d*1.05)}
   else if(kind==='bass'){add('sine',f,v,.01,d*.9);add('triangle',f,v*.3,.01,d*.5)}
 }
+let NOISE=null;
+function drum(dest,kind,t){if(!NOISE){NOISE=AC.createBuffer(1,AC.sampleRate*.3,AC.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  if(kind==='k'){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(g);g.connect(dest);o.start(t);o.stop(t+.22);return}
+  const n=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();n.buffer=NOISE;
+  if(kind==='h'){f.type='highpass';f.frequency.value=7000;g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.0001,t+.05)}
+  else{f.type='bandpass';f.frequency.value=1800;f.Q.value=.8;g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+.14)}
+  n.connect(f);f.connect(g);g.connect(dest);n.start(t);n.stop(t+.2)}
 const RHY8=[[2,2,2,2],[3,1,2,2],[1,1,2,2,2],[2,1,1,4],[4,2,2],[2,2,4],[2,1,1,2,2],[3,3,2],[1,1,1,1,4],[2,2,1,1,2]],RHY6=[[2,2,2],[3,1,2],[2,1,1,2],[4,2],[1,1,2,2],[6]];
 function genBar(p,b){
   const tr=p.tr,ch=tr.chords[b%tr.chords.length],form=[0,0,1,0][Math.floor(b/4)%4],sec=Math.floor(b/16);
@@ -444,8 +451,8 @@ function makePlayer(tr,t){const g=AC.createGain();g.gain.value=0;g.connect(mus.b
 function playStep(p){
   const tr=p.tr,s=p.step,bar=tr.bar,b=Math.floor(s/bar),pos=s%bar,t=p.t,e=60/(tr.bpm*(1+Math.min(.12,(G.cfg?G.cfg.n:1)/4000)))/2,o=p.g;
   let ch;
-  if(tr.gen){if(pos===0)p.cur=genBar(p,b);ch=tr.chords[b%tr.chords.length];const n=p.cur[pos];if(n)voice(o,tr.lead,hz(n[0]),t,n[1]*e*.92,.075)}
-  else{const ls=s%tr.total;ch=tr.chords[Math.floor(ls/bar)%tr.chords.length];const n=tr.map[ls];if(n)voice(o,tr.lead,hz(n[0]),t,n[1]*e*.9,.075)}
+  if(tr.gen){if(pos===0)p.cur=genBar(p,b);ch=tr.chords[b%tr.chords.length];const n=p.cur[pos];if(n)voice(o,tr.lead,hz(n[0]),t,n[1]*e*.92,.085)}
+  else{const ls=s%tr.total;ch=tr.chords[Math.floor(ls/bar)%tr.chords.length];const n=tr.map[ls];if(n)voice(o,tr.lead,hz(n[0]),t,n[1]*e*.9,.085)}
   const root=36+ch.r,tone=k=>48+ch.r+ch.t[k%3]+(k>=3?12:0);
   if(tr.bass==='root'&&(pos===0||(bar===8&&pos===4)))voice(o,'bass',hz(root),t,e*3.6,.11);
   else if(tr.bass==='oct'&&pos%2===0)voice(o,'bass',hz(root+(pos%4?12:0)),t,e*1.7,.09);
@@ -454,6 +461,8 @@ function playStep(p){
   else if(tr.acc==='pulse'&&pos%2===1)for(let k=0;k<3;k++)voice(o,'pluck',hz(12+tone(k)),t,e*.8,.02);
   else if(tr.acc==='pad'&&pos===0)for(let k=0;k<3;k++)voice(o,'pad',hz(12+tone(k)),t,e*bar*1.05,.026);
   else if(tr.acc==='waltz'&&(pos===2||pos===4))for(let k=0;k<3;k++)voice(o,'pluck',hz(12+tone(k)),t,e*1.5,.022);
+  if(tr.dr){if(bar===8){if(pos===0||pos===4)drum(o,'k',t);if(pos===2||pos===6)drum(o,'s',t);if(pos%2===1)drum(o,'h',t)}
+    else{if(pos===0)drum(o,'k',t);if(pos===2||pos===4)drum(o,'h',t)}}
   p.t+=e;p.played+=e;p.step++;
   // 樂句結尾、時間到了就悄悄換下一首
   if(p===MUS.cur&&!MUS.old&&p.step%bar===0&&p.played>=p.dur)crossfade(p.t);
